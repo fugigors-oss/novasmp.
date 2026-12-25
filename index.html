@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaSMP — Средневековый SMP</title>
+<style>
+:root{--bg:#100f0c;--panel:#1b1913;--gold:#d8ad55;--muted:#b9b09e;--line:#4b3b20}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#302414 0,#100f0c 48%);color:#f5eddb;font:16px/1.5 Georgia,serif}
+header{padding:22px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #4b3b2055}
+.logo{font-size:26px;font-weight:bold;letter-spacing:3px;color:var(--gold)}nav a{color:#e8ddc5;text-decoration:none;margin-left:20px}
+.hero{text-align:center;padding:80px 20px 60px}.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(38px,7vw,72px);margin:12px 0;color:#f4dfb2;text-shadow:0 4px 24px #000}h2{font-size:30px;color:#f0d59a}
+p{color:var(--muted)}.btn{display:inline-block;background:linear-gradient(#e7c477,#b78535);color:#201609;padding:12px 22px;border:0;border-radius:6px;font-weight:bold;text-decoration:none;cursor:pointer}
+.wrap{max-width:1100px;margin:auto;padding:35px 20px}.ip{display:inline-flex;gap:12px;align-items:center;border:1px solid var(--line);background:#17140f;padding:12px 16px;border-radius:8px;margin-top:18px}
+.section-title{text-align:center;margin:15px 0 28px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:linear-gradient(145deg,#242016,#17150f);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 12px 30px #0005}
+.emblem{font-size:36px;color:var(--gold)}.price{font-size:30px;color:#f1d18c;margin:10px 0}.card ul{padding-left:20px;color:var(--muted);min-height:110px}
+.card li{margin:7px 0}.forever{font-size:12px;color:#a9d6a5;letter-spacing:1px;text-transform:uppercase}
+form{display:grid;gap:14px;max-width:520px;margin:auto}label{color:#e8d8b8}input,select{width:100%;padding:12px;background:#100f0c;border:1px solid var(--line);border-radius:6px;color:#fff;font:inherit}
+.choice{display:flex;gap:18px;flex-wrap:wrap}.choice label{display:flex;align-items:center;gap:7px}.choice input{width:auto}
+.note{font-size:13px;border-left:3px solid var(--gold);padding:10px 14px;background:#211b10;color:var(--muted)}
+footer{text-align:center;padding:35px;color:#877d6a;border-top:1px solid #4b3b2055;margin-top:40px}
+@media(max-width:600px){nav{display:none}.hero{padding-top:55px}.ip{flex-wrap:wrap;justify-content:center}}
+</style>
+</head>
+<body>
+<header><div class="logo">⚔ NOVASMP</div><nav><a href="#about">О сервере</a><a href="#donate">Донат</a><a href="#gift">Подарок</a></nav></header>
+<section class="hero">
+<div class="eyebrow">Java Edition · Survival Multiplayer</div>
+<h1>ТВОЯ ИСТОРИЯ<br>НАЧИНАЕТСЯ ЗДЕСЬ</h1>
+<p>Средневековый мир, выживание, собственные земли и битвы.<br>PvP доступно везде, кроме безопасных зон.</p>
+<div class="ip"><strong>IP сервера:</strong><span id="serverIp">Скоро будет объявлен</span><button class="btn" onclick="copyIp()">Копировать</button></div>
+</section>
+<section class="wrap" id="about"><div class="section-title"><h2>Добро пожаловать в NovaSMP</h2><p>Создавай историю своего королевства вместе с другими игроками.</p></div></section>
+<section class="wrap" id="donate">
+<div class="section-title"><div class="eyebrow">Поддержи сервер</div><h2>Донат-ранги</h2><p>Все ранги выдаются навсегда. Привилегии не дают преимущества в PvP.</p></div>
+<div class="cards">
+<article class="card"><div class="emblem">♞</div><h3>Knight</h3><div class="price">99 ₽</div><div class="forever">Навсегда</div><ul><li>Особый префикс</li><li>Цветной чат</li><li>2 дополнительных дома</li></ul><button class="btn" onclick="choose('Knight',99)">Выбрать</button></article>
+<article class="card"><div class="emblem">⚜</div><h3>Lord</h3><div class="price">199 ₽</div><div class="forever">Навсегда</div><ul><li>Всё из Knight</li><li>Уникальный префикс</li><li>4 дома</li></ul><button class="btn" onclick="choose('Lord',199)">Выбрать</button></article>
+<article class="card"><div class="emblem">♛</div><h3>King</h3><div class="price">399 ₽</div><div class="forever">Навсегда</div><ul><li>Всё из Lord</li><li>Особый цвет чата</li><li>6 домов</li></ul><button class="btn" onclick="choose('King',399)">Выбрать</button></article>
+<article class="card"><div class="emblem">👑</div><h3>Emperor</h3><div class="price">599 ₽</div><div class="forever">Навсегда</div><ul><li>Всё из King</li><li>Эксклюзивный префикс</li><li>10 домов</li><li>Косметические эффекты</li></ul><button class="btn" onclick="choose('Emperor',599)">Выбрать</button></article>
+</div>
+</section>
+<section class="wrap" id="gift">
+<div class="section-title"><div class="eyebrow">Магазин NovaSMP</div><h2>Покупка или подарок</h2><p>Выбери ранг и укажи, кому он предназначен.</p></div>
+<form onsubmit="demoCheckout(event)">
+<label>Ранг<select id="rank"><option value="Knight">Knight — 99 ₽</option><option value="Lord">Lord — 199 ₽</option><option value="King">King — 399 ₽</option><option value="Emperor">Emperor — 599 ₽</option></select></label>
+<div class="choice"><label><input type="radio" name="kind" value="self" checked onchange="toggleGift()"> Себе</label><label><input type="radio" name="kind" value="gift" onchange="toggleGift()"> В подарок</label></div>
+<label>Minecraft Java ник получателя<input id="nickname" required maxlength="16" placeholder="Например, Steve"></label>
+<div id="giftInfo" class="note" hidden>Подарок будет привязан к подтверждённому UUID игрока, а не только к нику. Это защитит покупку при смене ника и от совпадения имён.</div>
+<div class="note">Оплата и автоматическая выдача пока не подключены. Сейчас это макет интерфейса; перед запуском подключим проверку UUID, платежи и выдачу через LuckPerms.</div>
+<button class="btn" type="submit">Продолжить (демо)</button>
+<div id="message" aria-live="polite"></div>
+</form>
+</section>
+<footer>© NovaSMP · Java Edition · Paper</footer>
+<script>
+const prices={Knight:99,Lord:199,King:399,Emperor:599};
+function choose(rank,price){document.getElementById('rank').value=rank;document.getElementById('gift').scrollIntoView({behavior:'smooth'});}
+function toggleGift(){document.getElementById('giftInfo').hidden=document.querySelector('input[name="kind"]:checked').value!=='gift';}
+function demoCheckout(e){e.preventDefault();const rank=document.getElementById('rank').value;const nick=document.getElementById('nickname').value.trim();const kind=document.querySelector('input[name="kind"]:checked').value;document.getElementById('message').textContent=`Выбрано: ${rank}, ${prices[rank]} ₽, ${kind==='gift'?'подарок для':'игрок'} ${nick}. Оплата пока не подключена.`;}
+function copyIp(){const ip=document.getElementById('serverIp').textContent;if(navigator.clipboard&&ip!=='Скоро будет объявлен')navigator.clipboard.writeText(ip);else alert('IP сервера пока не добавлен.');}
+</script>
+</body></html>
