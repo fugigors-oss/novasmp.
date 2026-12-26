@@ -1,177 +1,326 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaSMP — Minecraft Server</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Arial, sans-serif;
-      background: #090713;
-      color: white;
-      min-height: 100vh;
-    }
-    header {
-      padding: 22px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #100b20;
-      border-bottom: 1px solid #39215c;
-    }
-    .logo {
-      color: #c58aff;
-      font-size: 25px;
-      font-weight: bold;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 20px;
-    }
-    nav a:hover { color: #c58aff; }
-    .hero {
-      min-height: 75vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 40px 20px;
-      background:
-        radial-gradient(ellipse at center, #32145a 0%, #120b24 45%, #090713 80%);
-    }
-    .hero h1 {
-      font-size: clamp(42px, 9vw, 85px);
-      color: #d5a5ff;
-      text-shadow: 0 0 25px #8c35d8;
-      margin-bottom: 20px;
-    }
-    .hero p {
-      max-width: 650px;
-      color: #d0c5df;
-      font-size: 18px;
-      line-height: 1.7;
-      margin-bottom: 30px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 15px 30px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #9b42e8, #6121a5);
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      box-shadow: 0 0 20px #7835bb66;
-      transition: .2s;
-    }
-    .btn:hover { transform: translateY(-3px); }
-    .server {
-      margin-top: 25px;
-      padding: 15px 22px;
-      background: #171025;
-      border: 1px solid #57347c;
-      border-radius: 10px;
-      color: #e4caff;
-      cursor: pointer;
-      font-size: 15px;
-    }
-    section.info {
-      padding: 65px 20px;
-      text-align: center;
-    }
-    section.info h2 {
-      color: #d5a5ff;
-      font-size: 32px;
-      margin-bottom: 20px;
-    }
-    section.info p {
-      color: #c7bdd5;
-      line-height: 1.8;
-      max-width: 650px;
-      margin: auto;
-    }
-    .donate {
-      padding: 55px 20px;
-      text-align: center;
-      background: #120b20;
-    }
-    .donate h2 {
-      font-size: 30px;
-      margin-bottom: 15px;
-      color: #e2c3ff;
-    }
-    .donate p {
-      color: #c7bdd5;
-      margin-bottom: 25px;
-    }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #8e829d;
-      border-top: 1px solid #39215c;
-    }
-    @media(max-width: 600px) {
-      header { padding: 18px; }
-      nav a { margin-left: 10px; font-size: 13px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaSMP — Твой мир начинается здесь</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:#080611;color:#fff;
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(12,8,25,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #392052;
+  padding:18px 7%;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{
+  font-size:27px;font-weight:900;
+  color:#d5a2ff;
+  text-shadow:0 0 18px #9b42e8;
+}
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:14px;color:#ddd;transition:.2s}
+nav a:hover{color:#d5a2ff}
+.nav-btn,.btn{
+  display:inline-block;padding:14px 25px;
+  border-radius:9px;font-weight:bold;
+  background:linear-gradient(135deg,#a64bfa,#6320a8);
+  box-shadow:0 0 22px #8b35d855;
+  transition:.25s;
+}
+.nav-btn:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 0 30px #a64bfa}
+.hero{
+  min-height:650px;padding:100px 20px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  background:
+  radial-gradient(ellipse at 50% 30%,#512080 0%,#211039 40%,#080611 78%);
+  position:relative;
+}
+.tag{
+  color:#e4c4ff;border:1px solid #8951b7;
+  background:#32174c88;padding:9px 18px;
+  border-radius:30px;font-size:12px;
+  letter-spacing:2px;margin-bottom:25px;
+}
+.hero h1{
+  font-size:clamp(48px,10vw,100px);
+  font-weight:1000;letter-spacing:3px;
+  color:#fff;text-shadow:0 0 15px #b15cff,0 0 45px #7925c5;
+}
+.hero h2{
+  color:#d4a3ff;font-size:clamp(20px,4vw,32px);
+  margin:12px 0 20px;
+}
+.hero p{
+  max-width:680px;color:#d0c4dc;
+  line-height:1.8;font-size:17px;margin-bottom:30px;
+}
+.hero-buttons{display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
+.btn-outline{
+  display:inline-block;padding:14px 25px;
+  border:1px solid #a56bd2;border-radius:9px;
+  color:#e6caff;transition:.2s;
+}
+.btn-outline:hover{background:#54227a}
+.server-ip{
+  margin-top:35px;padding:16px 24px;
+  background:#130d20;border:1px solid #67418a;
+  border-radius:10px;color:#e3c9ff;
+  cursor:pointer;font-size:15px;
+}
+.server-ip:hover{border-color:#d4a3ff}
+section{padding:90px 8%}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title small{
+  color:#b77ae8;letter-spacing:3px;font-weight:bold;
+}
+.section-title h2{
+  font-size:clamp(30px,5vw,45px);
+  margin-top:13px;color:#f0dcff;
+}
+.section-title p{
+  max-width:650px;margin:15px auto 0;
+  color:#a99bb8;line-height:1.8;
+}
+.about-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.info-card{
+  padding:30px;background:linear-gradient(145deg,#1b122a,#100b1b);
+  border:1px solid #38234e;border-radius:15px;
+  transition:.25s;
+}
+.info-card:hover{
+  transform:translateY(-6px);border-color:#a45be0;
+  box-shadow:0 10px 35px #7b2cba22;
+}
+.info-icon{font-size:35px;margin-bottom:18px}
+.info-card h3{color:#dcb7ff;font-size:21px;margin-bottom:13px}
+.info-card p{color:#b7aabe;line-height:1.8;font-size:14px}
+.banner{
+  background:linear-gradient(110deg,#30134d,#171027);
+  border-top:1px solid #593278;border-bottom:1px solid #593278;
+  text-align:center;padding:75px 20px;
+}
+.banner h2{font-size:clamp(28px,5vw,42px);color:#e5c4ff;margin-bottom:18px}
+.banner p{max-width:650px;margin:0 auto 28px;color:#c3b4d1;line-height:1.8}
+.steps{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+}
+.step{
+  padding:28px;background:#120d1e;
+  border:1px solid #39234d;border-radius:14px;
+}
+.step-number{
+  font-size:34px;font-weight:900;
+  color:#b96bfa;margin-bottom:15px;
+}
+.step h3{margin-bottom:12px;color:#e0c3fa}
+.step p{color:#ad9eb9;line-height:1.7;font-size:14px}
+.rules{
+  max-width:850px;margin:auto;
+  background:#130d20;border:1px solid #49305f;
+  border-radius:15px;padding:35px;
+}
+.rules h3{color:#dfbaff;font-size:23px;margin-bottom:20px}
+.rules p{color:#bbaec7;line-height:1.9;margin-bottom:12px}
+.donate-section{
+  text-align:center;
+  background:radial-gradient(ellipse at center,#32164c,#100a1b 70%);
+  border-top:1px solid #54316e;
+}
+.donate-section h2{
+  font-size:clamp(32px,6vw,48px);
+  color:#e5c4ff;margin-bottom:20px;
+}
+.donate-section p{
+  max-width:650px;margin:0 auto 30px;
+  color:#c0b1ce;line-height:1.8;
+}
+footer{
+  background:#080611;border-top:1px solid #38234e;
+  padding:35px 7%;text-align:center;
+}
+footer .logo{margin-bottom:12px}
+footer p{color:#8e829d;font-size:13px;line-height:1.8}
+.footer-links{margin:18px 0;display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.footer-links a{color:#c4a4dc;font-size:13px}
+.footer-links a:hover{color:white}
+@media(max-width:800px){
+  header{padding:16px 5%;flex-wrap:wrap;gap:15px}
+  nav{gap:13px;flex-wrap:wrap}
+  nav a{font-size:12px}
+  .about-grid,.steps{grid-template-columns:1fr}
+  section{padding:65px 6%}
+}
+</style>
 </head>
 <body>
 
 <header>
-  <div class="logo">NovaSMP</div>
+  <div class="logo">✦ NovaSMP</div>
   <nav>
     <a href="#home">Главная</a>
-    <a href="donate.html">Донаты</a>
+    <a href="#about">О сервере</a>
+    <a href="#join">Как начать</a>
+    <a href="#rules">Правила</a>
+    <a class="nav-btn" href="donate.html">Донаты</a>
   </nav>
 </header>
 
 <main>
-  <div class="hero" id="home">
-    <h1>NovaSMP</h1>
-    <p>
-      Добро пожаловать на NovaSMP!
-      Исследуй мир, строй собственные постройки,
-      сражайся с игроками и играй вместе с друзьями.
-      Твоя история начинается здесь!
-    </p>
-
-    <a class="btn" href="donate.html">Купить привилегию</a>
-
-    <button class="server" onclick="copyIP()">
-      IP: lotion-apartments.tun.ply.gg — нажми, чтобы скопировать
-    </button>
+<section class="hero" id="home">
+  <div class="tag">✦ ТВОЁ НОВОЕ ПРИКЛЮЧЕНИЕ ✦</div>
+  <h1>NovaSMP</h1>
+  <h2>Твой мир. Твои правила. Твоя история.</h2>
+  <p>
+    Добро пожаловать на NovaSMP — место, где начинаются новые приключения.
+    Исследуй мир, строй, сражайся, знакомься с игроками
+    и создавай собственную историю вместе с нами!
+  </p>
+  <div class="hero-buttons">
+    <a class="btn" href="#join">Как зайти на сервер</a>
+    <a class="btn-outline" href="donate.html">Магазин доната</a>
   </div>
+  <button class="server-ip" onclick="copyIP()">
+    🌐 lotion-apartments.tun.ply.gg
+    <span style="color:#b77ae8"> — скопировать IP</span>
+  </button>
+</section>
 
-  <section class="info">
-    <h2>О нашем сервере</h2>
-    <p>
-      NovaSMP — место для приключений, общения и новых знакомств.
-      Заходи на сервер, приглашай друзей и становись частью нашего сообщества!
+<section id="about">
+  <div class="section-title">
+    <small>ПОЧЕМУ NOVASMP?</small>
+    <h2>Добро пожаловать в новый мир</h2>
+    <p>Здесь каждый игрок может найти своё приключение и стать частью нашего сообщества.</p>
+  </div>
+  <div class="about-grid">
+    <div class="info-card">
+      <div class="info-icon">⛏️</div>
+      <h3>Строй и исследуй</h3>
+      <p>Создавай собственные постройки, исследуй игровой мир и воплощай свои идеи.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">⚔️</div>
+      <h3>Сражайся</h3>
+      <p>Проверяй свои навыки в сражениях и доказывай, на что способен твой персонаж.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🤝</div>
+      <h3>Играй с друзьями</h3>
+      <p>Знакомься с другими игроками, общайся и создавай совместные приключения.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🌌</div>
+      <h3>Открывай новое</h3>
+      <p>Каждый вход на сервер — возможность найти что-то интересное и необычное.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🏆</div>
+      <h3>Стань легендой</h3>
+      <p>Развивайся, улучшай свои навыки и оставь свой след в истории NovaSMP.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">💜</div>
+      <h3>Наше сообщество</h3>
+      <p>NovaSMP — это игроки, общение и новые знакомства. Будем рады видеть тебя!</p>
+    </div>
+  </div>
+</section>
+
+<div class="banner">
+  <h2>Твоё приключение начинается сейчас</h2>
+  <p>Скопируй IP сервера, подключайся и присоединяйся к миру NovaSMP!</p>
+  <button class="btn" onclick="copyIP()">Скопировать IP сервера</button>
+</div>
+
+<section id="join">
+  <div class="section-title">
+    <small>ЛЕГКО НАЧАТЬ</small>
+    <h2>Как присоединиться?</h2>
+    <p>Всего несколько простых шагов отделяют тебя от игры.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">01</div>
+      <h3>Открой Minecraft</h3>
+      <p>Запусти Minecraft и перейди в раздел сетевой игры.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">02</div>
+      <h3>Добавь сервер</h3>
+      <p>Введи адрес lotion-apartments.tun.ply.gg в поле адреса сервера.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">03</div>
+      <h3>Заходи и играй</h3>
+      <p>Подключайся к NovaSMP и начинай своё приключение!</p>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="section-title">
+    <small>ВАЖНО ДЛЯ ВСЕХ</small>
+    <h2>Правила сервера</h2>
+    <p>Уважай других игроков и помогай сохранять приятную атмосферу.</p>
+  </div>
+  <div class="rules">
+    <h3>📜 Основные правила NovaSMP</h3>
+    <p>✦ Уважай других игроков и администрацию.</p>
+    <p>✦ Не используй читы, запрещённые модификации и сторонние преимущества.</p>
+    <p>✦ Не мешай другим игрокам и не порти игровой процесс.</p>
+    <p>✦ Не спамь и не оскорбляй участников сообщества.</p>
+    <p>✦ Соблюдай указания администрации сервера.</p>
+    <p style="margin-top:20px;color:#d3a8f5">
+      Играем честно, дружно и с удовольствием!
     </p>
-  </section>
+  </div>
+</section>
 
-  <section class="donate">
-    <h2>Поддержи NovaSMP</h2>
-    <p>Хочешь получить больше возможностей? Загляни в наш магазин!</p>
-    <a class="btn" href="donate.html">Перейти в донат</a>
-  </section>
+<section class="donate-section">
+  <h2>Поддержи NovaSMP 💜</h2>
+  <p>
+    Хочешь узнать о дополнительных возможностях и привилегиях?
+    Загляни в отдельный магазин NovaSMP!
+  </p>
+  <a class="btn" href="donate.html">Перейти в магазин доната →</a>
+</section>
 </main>
 
 <footer>
-  © 2026 NovaSMP. Все права защищены.
+  <div class="logo">✦ NovaSMP</div>
+  <p>Твой мир. Твои правила. Твоя история.</p>
+  <div class="footer-links">
+    <a href="#home">Главная</a>
+    <a href="#about">О сервере</a>
+    <a href="#rules">Правила</a>
+    <a href="donate.html">Донаты</a>
+  </div>
+  <p>© 2026 NovaSMP. Все права защищены.</p>
 </footer>
 
 <script>
-function copyIP() {
-  const ip = "lotion-apartments.tun.ply.gg";
-  navigator.clipboard.writeText(ip)
-    .then(() => alert("IP скопирован!"))
-    .catch(() => alert("IP сервера: " + ip));
+function copyIP(){
+  const ip="lotion-apartments.tun.ply.gg";
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(ip)
+      .then(()=>alert("IP сервера скопирован!"))
+      .catch(()=>prompt("Скопируй IP сервера:",ip));
+  }else{
+    prompt("Скопируй IP сервера:",ip);
+  }
 }
 </script>
-
 </body>
 </html>
